@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <strong>开始阅读 · Start Reading</strong><br>
-  主站 · Cloudflare Pages（待上线 · Coming soon）<br>
+  <strong><a href="https://echo-7ne.pages.dev/">开始阅读 · Start Reading</a></strong><br>
+  <a href="https://echo-7ne.pages.dev/">echo-7ne.pages.dev</a> · Cloudflare Pages<br>
   <sub>备用 · GitHub Pages（可选，尚未启用 · Optional, inactive）</sub>
 </p>
 
