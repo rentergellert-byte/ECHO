@@ -1,0 +1,53 @@
+.reader{height:100vh;height:100dvh;min-height:300px;color:#d4d8df;background:#0a101a;isolation:isolate}
+.reader:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr)}
+.reader::before{content:"";position:fixed;z-index:-1;inset:0;background:linear-gradient(90deg,transparent,#0a101a 27%,#0a101a 73%,transparent),url('/art/deep-field.webp') center/cover;opacity:.52;pointer-events:none}
+.reader-bar{display:flex;align-items:center;justify-content:space-between;padding:6px var(--edge);min-height:58px;border-bottom:1px solid #c7d2df18}
+.return-map,.pager button{display:inline-flex;align-items:center;min-height:44px;color:#c3c8d1;font:14px var(--sans);letter-spacing:.11em;text-decoration:none}
+.return-map:hover,.pager button:enabled:hover{color:#fff4d9}
+.return-map:focus-visible{outline:1px solid #dccba4;outline-offset:4px}
+#reader-catalog{width:40px;justify-content:center;margin-left:12px}
+@media(max-width:400px){
+  .reader-bar{padding-inline:15px}
+  #reader-catalog{margin-left:5px;width:34px;padding:4px}
+}
+.chapter{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;min-width:0;width:min(34em,calc(100% - var(--edge) * 2));margin:0 auto;padding:clamp(21px,5vh,68px) 0 max(12px,env(safe-area-inset-bottom));font:400 clamp(17px,1.4vw,20px)/1.95 var(--serif)}
+.chapter-head{margin:0 0 clamp(18px,3.3vh,36px)}
+.chapter-head span{font:12px/1.5 var(--mono);letter-spacing:.18em;color:#aca796}
+.chapter-head h1{margin:6px 0 0;font:400 clamp(23px,2.4vw,37px)/1.5 var(--serif);color:var(--paper);letter-spacing:.045em}
+.chapter-head h1:focus{outline:0}
+#page-window{min-width:0;min-height:0;overflow:clip;touch-action:pan-y pinch-zoom}
+#chapter-text{position:relative;height:100%;width:100%;column-count:1;column-gap:32px;column-fill:auto}
+.type-metrics{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;white-space:nowrap}
+.type-metrics::before{content:"回声 Mm"}
+#chapter-text p{margin:0 0 .8em;text-indent:2em;white-space:pre-wrap;overflow-wrap:anywhere;orphans:2;widows:2}
+#chapter-text p:last-child{margin-bottom:0}
+#chapter-text .log,#chapter-text .multiline{text-indent:0;padding-inline-start:1em}
+#chapter-text pre{margin:0 0 1em;font:.92em/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;orphans:1;widows:1}
+#chapter-text code{font:.88em/1.65 var(--mono);color:#c8ccd6;letter-spacing:.015em}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:clamp(10px,2.2vh,24px);border-top:1px solid var(--line);padding-top:5px}
+.pager button{padding:0;justify-self:start}
+.pager button:last-child{justify-self:end;color:#e1d9c7}
+.pager button:disabled{color:#656d79;cursor:default}
+#page-number{font:12px/1.4 var(--mono);color:#a7aab2;letter-spacing:.12em}
+@media(max-height:530px){.reader-bar{min-height:40px;padding-block:0}.chapter{padding-top:6px;padding-bottom:0}.chapter-head{margin-bottom:8px}.chapter-head h1{display:inline;font-size:20px;margin-left:12px}.pager{margin-top:6px;padding:0}}
+
+.reader:lang(en):not(.system-reader) .chapter{font:clamp(18px,1.42vw,21px)/1.68 var(--serif);width:min(35em,calc(100% - var(--edge)*2))}
+.reader:lang(en):not(.system-reader) .chapter-head h1{letter-spacing:.005em;line-height:1.24;text-wrap:balance}
+.reader:lang(en) #chapter-text p{text-indent:0;margin-block-end:.95em;overflow-wrap:break-word;word-break:normal;hyphens:none}
+.reader:lang(en) #chapter-text p:last-child{margin-bottom:0}
+.reader:lang(en) #chapter-text code{overflow-wrap:anywhere}
+.reader:lang(en) .pager button,.reader:lang(en) .return-map{letter-spacing:.04em}
+@media(max-width:600px){
+  .reader:lang(en):not(.system-reader) .chapter{line-height:1.6}
+  .chapter-head h1{text-wrap:balance}
+  .reader:lang(en) .chapter-head h1{font-size:22px}
+  .reader:lang(en) .chapter-head{margin-bottom:16px}
+  .pager{gap:4px}
+  #page-number{letter-spacing:.045em}
+}
+@media(max-width:355px){.pager button{font-size:12px;letter-spacing:0}}
+@media(max-height:530px){
+  .reader:lang(en) .chapter-head{margin-bottom:6px}
+  .reader:lang(en) .chapter-head h1{font-size:19px}
+  #chapter-text p{widows:1;orphans:1}
+}

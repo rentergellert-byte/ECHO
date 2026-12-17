@@ -1,0 +1,14 @@
+.chapter-passage #reader{position:fixed;inset:0;width:100%;z-index:6}
+.chapter-light{position:fixed;inset:0;z-index:7;overflow:hidden;contain:strict;pointer-events:none}
+.chapter-light-source{position:absolute;width:0;height:0}
+.chapter-light-source i{position:absolute;left:0;top:0;translate:-50% -50%;pointer-events:none}
+.chapter-core{width:clamp(94px,21vmin,170px);aspect-ratio:1;background:url('/art/chapter-star.png') center/contain no-repeat}
+.chapter-ray{width:clamp(110px,23vmin,240px);height:2px;rotate:-8deg;
+  background:linear-gradient(90deg,transparent 0%,#b5d4ff21 18%,#d6e6ffab 46%,#fff5da 50%,#e8d4ae96 54%,#b3c2e523 78%,transparent)}
+.chapter-halo{width:clamp(300px,60vmin,650px);aspect-ratio:1.28;
+  background:radial-gradient(ellipse at center,#f1e7d452 0%,#c3d5ed3b 8%,#92add524 22%,#8ca9d310 44%,transparent 70%)}
+.chapter-passage #chapter-number{position:relative}
+.chapter-glimmer{position:absolute;right:calc(100% + 9px);top:50%;width:clamp(8px,calc(var(--edge) - 17px),40px);height:1px;
+  background:linear-gradient(90deg,transparent,#c1d6e9a3);pointer-events:none}
+.chapter-glimmer::after{content:"";position:absolute;right:0;top:50%;translate:50% -50%;width:25px;height:25px;
+  background:url('/art/chapter-star.png') center/contain no-repeat}

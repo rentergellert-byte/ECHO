@@ -1,0 +1,35 @@
+.extra-star{position:absolute;left:0;top:0;width:44px;height:44px;padding:0;border-radius:50%;z-index:4;--tint:#cedcff;touch-action:manipulation}
+.extra-star.pink{--tint:#edb5d2}
+.extra-light{position:absolute;inset:-31px;pointer-events:none;background:var(--tint);mask:url('/art/chapter-star.png') center/contain no-repeat;filter:drop-shadow(0 0 7px var(--tint));opacity:.86}
+.extra-star::after{content:"";position:absolute;inset:1px;pointer-events:none;background:radial-gradient(circle,#fffdfb 0 1px,var(--tint) 2px,transparent 13px);opacity:.75}
+.extra-label{position:absolute;left:50%;top:calc(100% + 6px);translate:-50% 0;width:max-content;font:14px/1.7 var(--serif);letter-spacing:.09em;color:#d2ced5;text-shadow:0 1px 8px #04060e}
+.extra-star.pink .extra-label{color:#dfc6d4}
+.pink-fan,.pink-fan-depth{
+  display:none;position:absolute;pointer-events:none;translate:-50% 0;
+  width:calc(2 * var(--fan-radius));height:var(--fan-radius);opacity:var(--pink-light,0);
+  overflow:hidden;
+  mask-image:conic-gradient(at 50% 0,transparent 98deg,#0003 109deg,#000a 123deg,#000 145deg 215deg,#000a 237deg,#0003 251deg,transparent 262deg),
+    radial-gradient(ellipse 50% 100% at 50% 0,#000 8%,#000e 40%,#0009 65%,#0003 85%,transparent);
+  mask-composite:intersect;
+}
+.pink-fan::before,.pink-fan-depth::before{
+  content:"";position:absolute;inset:-65% -10% 0;
+  background-repeat:repeat-y;background-size:100% 36%;
+  transform:translate3d(var(--mist-x,0%),var(--mist-y,0%),0);
+}
+.pink-fan{z-index:1}
+.pink-fan-depth{z-index:-2}
+html[data-render=plate] [data-pink] :is(.pink-fan,.pink-fan-depth){display:block}
+html[data-render=plate] [data-pink] .pink-fan::before{background-image:url('/art/pink-fan-near.webp');opacity:.56}
+html[data-render=plate] [data-pink] .pink-fan-depth::before{background-image:url('/art/pink-fan-far.webp')}
+[data-pink] .completed .starlight::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--pink-reflection,0);
+  mask:url('/art/chapter-star.png') center/contain no-repeat;
+  background:linear-gradient(var(--pink-bearing,0deg),transparent 48%,#f6b9c3c9 56%,#e9acc3 68%,transparent 88%);
+}
+@media(max-width:650px){.extra-light{inset:-18px}.extra-label{font-size:12px;top:calc(100% + 1px)}}
+
+.chapter-light[data-tone=pink] .chapter-core{background:#f3b4d5;mask:url('/art/chapter-star.png') center/contain no-repeat}
+.chapter-light[data-tone=pink] .chapter-ray{background:linear-gradient(90deg,transparent,#df9bc83d,#ffe4f3b0,#df9bc83d,transparent)}
+.chapter-light[data-tone=pink] .chapter-halo{background:radial-gradient(ellipse,#f0bedb40,#ce92b524 17%,#c992b410 42%,transparent 70%)}
+.chapter-light[data-tone=silver] .chapter-halo{background:radial-gradient(ellipse,#daeaff48,#b8d9ff24 20%,transparent 70%)}

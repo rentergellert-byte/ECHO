@@ -1,0 +1,7 @@
+content/*/*.md -text
+content/chapters.json text eol=lf
+downloads/*.zip binary
+# Historical working notes are local to the author.
+docs/visual export-ignore
+docs/设计与阶段.md export-ignore
+docs/双语更新与验收.md export-ignore

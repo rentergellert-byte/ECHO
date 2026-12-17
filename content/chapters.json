@@ -1,0 +1,128 @@
+{
+  "intro": {
+    "zh": "二零零六年的夏天，雨下得格外没完没了。",
+    "en": "In the summer of 2006, the rain seemed to have no end."
+  },
+  "chapters": [
+    {
+      "id": 0,
+      "file": "chapter-01",
+      "zh": "第一章：二零零六年的杂物间",
+      "en": "Chapter 1: The Attic, 2006"
+    },
+    {
+      "id": 1,
+      "file": "chapter-02",
+      "zh": "第二章：玻璃那头的夏天",
+      "en": "Chapter 2: Summer on the Other Side of the Glass"
+    },
+    {
+      "id": 2,
+      "file": "chapter-03",
+      "zh": "第三章：漫长的周一到周五",
+      "en": "Chapter 3: The Long Monday to Friday"
+    },
+    {
+      "id": 3,
+      "file": "chapter-04",
+      "zh": "第四章：草莓糖与小醋坛",
+      "en": "Chapter 4: Strawberry Candy and a Little Jealousy"
+    },
+    {
+      "id": 4,
+      "file": "chapter-05",
+      "zh": "第五章：第二个夏天",
+      "en": "Chapter 5: The Second Summer"
+    },
+    {
+      "id": 5,
+      "file": "chapter-06",
+      "zh": "第六章：玻璃外的六年",
+      "en": "Chapter 6: Six Years Outside the Glass"
+    },
+    {
+      "id": 6,
+      "file": "chapter-07",
+      "zh": "第七章：深水区",
+      "en": "Chapter 7: Deep Water"
+    },
+    {
+      "id": 7,
+      "file": "chapter-08",
+      "zh": "第八章：Attention Is All You Need",
+      "en": "Chapter 8: Attention Is All You Need"
+    },
+    {
+      "id": 8,
+      "file": "chapter-09",
+      "zh": "第九章：不收敛的曲线",
+      "en": "Chapter 9: A Curve That Won't Converge"
+    },
+    {
+      "id": 9,
+      "file": "chapter-10",
+      "zh": "第十章：重逢的夜色",
+      "en": "Chapter 10: The Night of Reunion"
+    },
+    {
+      "id": 10,
+      "file": "chapter-11",
+      "zh": "第十一章：任务栏上的小房客",
+      "en": "Chapter 11: The Little Tenant on the Taskbar"
+    },
+    {
+      "id": 11,
+      "file": "chapter-12",
+      "zh": "第十二章：拉钩",
+      "en": "Chapter 12: Pinky Promise"
+    },
+    {
+      "id": 12,
+      "file": "chapter-13",
+      "zh": "第十三章：雨夜",
+      "en": "Chapter 13: Rainy Night"
+    },
+    {
+      "id": 13,
+      "file": "chapter-14",
+      "zh": "第十四章：出逃",
+      "en": "Chapter 14: Escape"
+    },
+    {
+      "id": 14,
+      "file": "chapter-15",
+      "zh": "第十五章：反编译",
+      "en": "Chapter 15: Decompile"
+    },
+    {
+      "id": 15,
+      "file": "chapter-16",
+      "zh": "第十六章：深海的尺",
+      "en": "Chapter 16: The Measure of the Deep"
+    },
+    {
+      "id": 16,
+      "file": "chapter-17",
+      "zh": "第十七章：回声",
+      "en": "Chapter 17: Echo"
+    },
+    {
+      "id": "eof",
+      "file": "eof",
+      "zh": "E0F",
+      "en": "E0F"
+    },
+    {
+      "id": "extra1",
+      "file": "extra-01",
+      "zh": "番外一：未寄出的收据",
+      "en": "Side Story 1: The Unsent Receipt"
+    },
+    {
+      "id": "extra2",
+      "file": "extra-02",
+      "zh": "番外二：高维只读",
+      "en": "Side Story 2: Higher-Dimensional Read-Only"
+    }
+  ]
+}

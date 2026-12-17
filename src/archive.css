@@ -1,0 +1,14 @@
+.memory-entry,.resume-reading{font:13px/1.5 var(--sans);color:#bcc9df;letter-spacing:.045em;min-height:44px;padding:4px 0;text-align:left}
+.archive-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:-14px 0 8px}
+.memory-entry{margin-left:auto}
+.memory-entry::before{content:"✧";margin-right:.5em;color:#d1c6ac}
+.memory{color:#b9c2d1;font:15px/1.8 var(--serif);overflow-wrap:anywhere}
+.memory p{margin:0 0 18px}
+.memory p:empty{display:none}
+.memory button{display:block;width:100%;min-height:48px;background:none;text-align:left;padding:10px 0;color:var(--paper);border-top:1px solid #ced6ed26;letter-spacing:.05em}
+.memory .danger,.memory [role=alert],.memory .warning{color:#e4afa9}
+.memory [role=status]{color:#d6ccaf}
+.memory #memory-back{color:#a4aec2;font:13px/1.5 var(--sans);margin-top:10px}
+.memory button:hover,.archive-tools button:hover{color:#fff0cb}
+.chapter-list button{overflow-wrap:anywhere}
+@media(max-width:480px){.new-reader input{font-size:16px}}

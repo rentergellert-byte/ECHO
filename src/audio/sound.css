@@ -1,0 +1,75 @@
+.tool.music-control{
+  position:relative;justify-content:center;flex:none;width:44px;min-height:44px;padding:0;
+  border-radius:50%;touch-action:manipulation;color:#a0aac1;
+}
+.music-control:focus-visible{outline:1px solid #c9d6ff85;outline-offset:-2px}
+.music-control[aria-disabled=true]{cursor:default}
+.music-control .stellar-note{
+  width:30px;height:30px;flex:none;overflow:visible;stroke:none;fill:currentColor;
+  pointer-events:none;transition:transform .36s ease,color .5s ease,filter .42s ease;
+}
+.note-orbit{fill:none;stroke-width:1.08;opacity:.55;transition:opacity .65s ease}
+.note-current,.note-sweep{
+  opacity:0;stroke:#e5f4ff;stroke-width:1.32;stroke-dasharray:9 91;
+  filter:drop-shadow(0 0 1.35px #99baff);transition:opacity .65s ease;
+}
+.note-current{stroke-dasharray:.1 4 .6 3 7.5 84.8}
+.note-ink,.note-flare,.note-stars{transition:filter .6s ease,opacity .55s ease}
+.note-ink,.note-flare{filter:brightness(.69)}
+.note-stars{opacity:.4}
+.note-star,.note-pulse{transform-box:fill-box;transform-origin:center}
+.note-pulse{opacity:0;fill:#d7e2ff;filter:blur(1.6px)}
+.music-control[aria-pressed=true]{color:#e0e7ff}
+.music-control[aria-pressed=true] .note-ink{filter:brightness(1) drop-shadow(0 0 2px #9bafff78)}
+.music-control[aria-pressed=true] .note-flare{filter:brightness(1) drop-shadow(0 0 2.3px #a99bffcc)}
+.music-control[aria-pressed=true] .note-stars{opacity:.9}
+.music-control[aria-pressed=true] .note-orbit{opacity:.9}
+.music-control[data-playback=playing] .note-current{opacity:.92}
+@media(prefers-reduced-motion:no-preference){
+  .music-control .note-current{animation:note-orbit 11s linear infinite paused}
+  .music-control[data-playback=playing] .note-current{animation-play-state:running}
+  html[data-motion=on] .music-control[data-playback=playing] .note-star{animation:note-breathe 6.8s ease-in-out infinite}
+}
+@keyframes note-orbit{to{stroke-dashoffset:-100}}
+@keyframes note-breathe{50%{transform:scale(.94);opacity:.86}}
+@keyframes note-glint{35%{filter:brightness(1.18) drop-shadow(0 0 2.8px #b6bdff)}}
+@keyframes note-sweep{0%{stroke-dashoffset:32;opacity:0}25%{opacity:1}100%{stroke-dashoffset:-48;opacity:0}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .music-control[aria-disabled=false]:hover .stellar-note{transform:scale(1.065);filter:brightness(1.09)}
+  html[data-motion=on] .music-control[aria-disabled=false]:hover .note-flare{animation:note-glint .85s ease-in-out}
+  html[data-motion=on] .music-control[aria-disabled=false]:hover .note-sweep{animation:note-sweep 1.2s ease-out}
+}
+.music-control[aria-disabled=false]:active .stellar-note{transform:scale(.96);transition-duration:.1s}
+.music-control .music-tip{
+  position:absolute;right:0;top:calc(100% + 5px);z-index:2;pointer-events:none;
+  width:max-content;padding:7px 12px;border:1px solid #c3d0ff36;border-radius:7px;
+  background:linear-gradient(110deg,#141c2deb,#090e1ceb);box-shadow:0 5px 19px #02051166;
+  font:12px/1.55 var(--sans);letter-spacing:.08em;color:#dce3f5;
+  opacity:0;transform:translateY(-3px);transition:opacity .22s ease,transform .22s ease;
+}
+.music-control:focus-visible .music-tip{opacity:1;transform:none}
+@media(hover:hover){.music-control:hover .music-tip{opacity:1;transform:none}}
+.reader-bar .return-map{margin-left:auto}
+.reader-bar .music-control{margin-left:3px;z-index:1}
+.masthead .music-control{margin-left:-9px}
+@media(max-width:650px){
+  .masthead .music-control{margin-left:-4px}
+  .reader-bar .music-control{margin-left:0}
+  /* Borrow space from the outer gutter while keeping the existing icon center. */
+  .masthead .tool.music-control,.reader-bar .tool.music-control{margin-right:-6px;padding:0 6px 0 0}
+  .music-control .stellar-note{width:28px;height:28px}
+  .music-control .music-tip{right:6px}
+}
+@media(max-width:385px){
+  .masthead nav{gap:1px}
+  .masthead .tool{padding-inline:6px}
+  .masthead .identity span,.reader-bar .identity span{font-size:10px;letter-spacing:.11em}
+  .reader-bar .return-map{font-size:12px}
+}
+@media(max-width:355px){
+  .masthead #labels span{display:none}
+  .masthead #labels{width:38px;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .music-control .stellar-note,.music-control .music-tip{transform:none!important}
+}
