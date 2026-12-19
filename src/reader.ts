@@ -28,6 +28,7 @@ export function createReader(progress:ReadingProgress,returnToMap:()=>void,onTur
   const motion=textMotion(reader.querySelector<HTMLElement>('.chapter')!,frame,reduced);
   const bookIdentity=identity.textContent;
   const indicator=element('page-number'), heading=element('chapter-heading');
+  const head=reader.querySelector<HTMLElement>('.chapter-head')!;
   const previous=element('previous-page') as HTMLButtonElement;
   const next=element('next-page') as HTMLButtonElement;
   const typeMetrics=document.createElement('span');
@@ -42,6 +43,7 @@ export function createReader(progress:ReadingProgress,returnToMap:()=>void,onTur
 
   function display(){
     if(!pages)return;
+    head.classList.toggle('continuation',page>0 && index!=='eof');
     text.style.transform='translateX('+(-page*pages.stride)+'px)';
     indicator.textContent=(page+1)+' / '+pages.count;
     indicator.setAttribute('aria-label',t('第 '+(page+1)+' 页，共 '+pages.count+' 页','Page '+(page+1)+' of '+pages.count));
@@ -53,7 +55,7 @@ export function createReader(progress:ReadingProgress,returnToMap:()=>void,onTur
   function reflow(){
     if(!loaded||!frame.clientWidth||!frame.clientHeight)return;
     const priorCount=pages?.count,priorPage=page;
-    pages=measurePages(text);
+    pages=measurePages(text,index==='eof'?null:head);
     page=pages.pageOf(anchor);
     if(pages.count!==priorCount || page!==priorPage)watchEnd(false);
     display();
@@ -119,6 +121,7 @@ export function createReader(progress:ReadingProgress,returnToMap:()=>void,onTur
 
   const layoutObserver=new ResizeObserver(reflow);
   layoutObserver.observe(frame);
+  layoutObserver.observe(head);
   // A reader's font and line spacing can change inside an otherwise fixed viewport.
   layoutObserver.observe(typeMetrics);
   document.fonts.addEventListener('loadingdone',reflow);
@@ -147,6 +150,8 @@ export function createReader(progress:ReadingProgress,returnToMap:()=>void,onTur
     }
     fileMargins?.remove();fileMargins=undefined;
     anchor=progress.anchor(index);
+    // Avoid flashing the opening title while a saved chapter is still loading.
+    head.classList.toggle('continuation',chapter!=='eof' && (anchor.paragraph>0 || anchor.offset>0));
     reader.classList.toggle('system-reader',chapter==='eof');
     identity.textContent=chapter==='eof'?'BEYOND THE STORY':bookIdentity;
     element('chapter-number').textContent=chapter==='eof'?t('只读','READ ONLY'):extra?t('番外 ','SIDE STORY ')+(extra==='extra1'?'01':'02'):'CHAPTER '+chapterNumber(chapter as number);
@@ -175,6 +180,7 @@ export function createReader(progress:ReadingProgress,returnToMap:()=>void,onTur
       if(request!==revision)return;
       motion.stop();
       loaded=false;failed=true;
+      head.classList.remove('continuation');
       indicator.textContent=t('正文加载失败','Unable to load text');next.textContent=t('重试','Retry');next.disabled=false;
     }
   }

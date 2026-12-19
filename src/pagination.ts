@@ -24,10 +24,63 @@ function mapBlock(element:Element){
   return {length,glyph};
 }
 
-export function measurePages(text:HTMLElement){
-  const blocks=[...text.querySelectorAll(':scope > p,:scope > pre')].map(mapBlock);
+// Empty break markers leave the manuscript and paragraph offsets intact. A new
+// layout always starts with the browser's own line wrapping, free of old breaks.
+function prepareColumns(text:HTMLElement,head:HTMLElement){
+  for(const p of text.querySelectorAll('.page-start'))p.classList.remove('page-start');
+  const markers=text.querySelectorAll('.sentence-break');
+  for(const marker of markers)marker.remove();
+  if(markers.length)text.normalize();
+  const space=head.getBoundingClientRect().height+parseFloat(getComputedStyle(head).marginBottom);
+  text.style.setProperty('--heading-space',space+'px');
+}
+
+function preferNaturalBreaks(text:HTMLElement,stride:number){
+  const box=text.getBoundingClientRect();
+  const line=parseFloat(getComputedStyle(text).lineHeight);
+  const slack=Math.min(2.25*line,box.height*.15);
+  const column=(rect:DOMRect)=>Math.floor((rect.left-box.left+.5)/stride);
+  // Work in reading order: a forced break can change every later column.
+  for(const p of text.querySelectorAll(':scope > p:not(.log,.multiline)')){
+    let parts=p.getClientRects();
+    if(parts.length<2)continue;
+    if(box.bottom-parts[0].top<=slack){
+      p.classList.add('page-start');
+      parts=p.getClientRects();
+      if(parts.length<2)continue;
+    }
+    // Live ranges follow the text even when a previous cut splits a text node.
+    // Keep closing quotes and English inter-sentence spaces on the preceding page.
+    const ends:Range[]=[];
+    for(const node of p.childNodes){
+      if(!(node instanceof Text))continue;
+      for(const match of node.data.matchAll(/(?:[。！？]+[”’」』）】]*|[.!?]+["'”’)\]]*(?=\s))[ \t]*/gu)){
+        const end=match.index+match[0].length;
+        if(end===node.length && !node.nextSibling)continue;
+        const range=document.createRange();
+        range.setStart(node,match.index);range.setEnd(node,end);
+        ends.push(range);
+      }
+    }
+    for(const [i,range] of ends.entries()){
+      const last=range.getClientRects();
+      const rect=last[last.length-1];
+      if(!rect || box.bottom-rect.bottom>slack)continue;
+      const following=ends[i+1]?.getBoundingClientRect()??Array.from(p.getClientRects()).at(-1)!;
+      if(column(following)<=column(rect))continue;
+      const marker=document.createElement('span');
+      marker.className='sentence-break';marker.setAttribute('aria-hidden','true');
+      range.collapse(false);range.insertNode(marker);
+    }
+  }
+}
+
+export function measurePages(text:HTMLElement,head:HTMLElement|null){
+  if(head)prepareColumns(text,head);
   const gap=parseFloat(getComputedStyle(text).columnGap);
   const stride=text.getBoundingClientRect().width+gap;
+  if(head)preferNaturalBreaks(text,stride);
+  const blocks=[...text.querySelectorAll(':scope > p,:scope > pre')].map(mapBlock);
   const count=Math.max(1,Math.round((text.scrollWidth+gap)/stride));
   function which(paragraph:number,offset:number){
     const x=blocks[paragraph].glyph(offset).left-text.getBoundingClientRect().left;
